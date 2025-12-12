@@ -9,6 +9,7 @@ dotenv.config()
 const app = express()
 const PORT = process.env.PORT || 5000
 
+app.use(express.json())
 // ROUTES
 // User Routes
 app.use('/api/v1/auth', userRoutes)
