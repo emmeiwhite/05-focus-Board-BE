@@ -5,7 +5,7 @@ const TaskSchema = new mongoose.Schema(
   {
     userId: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: 'User',
+      ref: 'User', // Each Task belongs to a User [User(1)-->(*)Task]
       required: true,
       index: true
     },
