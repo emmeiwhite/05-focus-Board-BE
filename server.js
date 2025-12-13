@@ -35,6 +35,20 @@ app.get('/', (req, res) => {
   res.send({ status: 'ok', app: 'Taskboard' })
 })
 
+// Test Session --- Route
+app.get('/session-test', (req, res) => {
+  if (!req.session.views) {
+    req.session.views = 1
+  } else {
+    req.session.views += 1
+  }
+
+  res.send({
+    message: 'Session working',
+    views: req.session.views
+  })
+})
+
 app.listen(PORT, (req, res) => {
   console.log(`Server is running on port ${PORT}`)
 })

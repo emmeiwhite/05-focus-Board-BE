@@ -33,7 +33,10 @@ export const userRegister = async (req, res) => {
     req.session.userId = user._id
 
     // Respond
-    res.send({ message: 'user registered successfully', user })
+    res.status(201).send({
+      message: 'User registered and logged in',
+      user: { id: user._id, name: user.name, email: user.email }
+    })
   } catch (error) {
     res.status(500).send({ message: 'Internal server error' })
   }
