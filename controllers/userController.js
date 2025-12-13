@@ -29,6 +29,9 @@ export const userRegister = async (req, res) => {
       name
     })
 
+    // Create Session
+    req.session.userId = user._id
+
     // Respond
     res.send({ message: 'user registered successfully', user })
   } catch (error) {
