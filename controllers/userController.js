@@ -111,3 +111,22 @@ export const currentUser = async (req, res) => {
     res.status(500).send({ message: 'Internal server error' })
   }
 }
+
+export const userLogout = async (req, res) => {
+  try {
+    // 1. Destroy the session
+    req.session.destroy(err => {
+      if (err) {
+        res.status(500).send({ message: 'Failed to logout' })
+      }
+
+      // 2. Clear cookie
+      res.clearCookie('connect.sid')
+
+      // 3. Respond
+      res.status(200).send({ message: 'Logged out successfully' })
+    })
+  } catch (error) {
+    res.status(500).send({ message: 'Internal server error' })
+  }
+}
