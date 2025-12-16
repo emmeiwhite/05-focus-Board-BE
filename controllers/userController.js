@@ -42,6 +42,72 @@ export const userRegister = async (req, res) => {
   }
 }
 
-export const userLogin = (req, res) => {
-  res.send({ message: 'user logged in successfully' })
+export const userLogin = async (req, res) => {
+  try {
+    // 1. Validate payload
+    const { email, password } = req.body
+
+    if (!email || !password) {
+      return res.status(400).send({ message: 'Provide email and password' })
+    }
+
+    // 2. Find user by email
+    const user = await User.findOne({ email })
+
+    if (!user) {
+      return res.status(401).send({ message: 'Invalid credentials' })
+    }
+
+    // 3. Compare password
+    const isPasswordCorrect = await bcrypt.compare(password, user.passwordHash)
+
+    if (!isPasswordCorrect) {
+      return res.status(401).send({ message: 'Invalid credentials' })
+    }
+
+    // 4. Create session
+    req.session.userId = user._id
+
+    // 5. Respond
+    res.status(200).send({
+      message: 'Login successful',
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email
+      }
+    })
+  } catch (error) {
+    console.error(error)
+    res.status(500).send({ message: 'Internal server error' })
+  }
+}
+
+export const currentUser = async (req, res) => {
+  try {
+    //1. Check if session exists
+    const userId = req.session.userId
+    if (!userId) {
+      return res.status(401).send({ message: 'Not authenticated' })
+    }
+
+    // 2. Find user by session userId
+    const user = await User.findById(userId).select('_id name email')
+    if (!user) {
+      // Session exists but user was deleted
+      return res.status(401).send({ message: 'Not authenticated' })
+    }
+
+    //   3. Respond with user
+    res.status(200).send({
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email
+      }
+    })
+  } catch (error) {
+    console.error(error)
+    res.status(500).send({ message: 'Internal server error' })
+  }
 }
