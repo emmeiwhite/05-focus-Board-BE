@@ -50,3 +50,45 @@ export const getTasks = async (req, res) => {
     res.status(500).send({ message: 'Internal Server Error' })
   }
 }
+
+// PATCH REQUEST WITH QUERY-PARAMS:
+export const updateTask = async (req, res) => {
+  try {
+    // 1. Extract inputs
+    const { id } = req.params
+    const { title, completed } = req.body
+    const userId = req.session.userId
+
+    // 2. Find task owned by this user
+    const task = await Task.findOne({ _id: id, user: userId })
+
+    if (!task) {
+      return res.status(404).send({ message: 'Task not found' })
+    }
+
+    // 3. Apply allowed updates only
+    if (title !== undefined) {
+      task.title = title.trim()
+    }
+
+    if (completed !== undefined) {
+      task.completed = completed
+    }
+
+    // 4. Save changes
+    await task.save()
+
+    // 5. Respond
+    res.status(200).send({
+      task: {
+        id: task._id,
+        title: task.title,
+        completed: task.completed,
+        updatedAt: task.updatedAt
+      }
+    })
+  } catch (error) {
+    console.error(error)
+    res.status(500).send({ message: 'Internal server error' })
+  }
+}

@@ -8,5 +8,7 @@ const router = express.Router()
 
 router.post('/tasks', requireAuth, createTask)
 router.get('/tasks', requireAuth, getTasks)
+// 3. PATCH For the first time we bring query-parameters
+router.patch('/tasks/:id', requireAuth, updateTask)
 
 export default router
