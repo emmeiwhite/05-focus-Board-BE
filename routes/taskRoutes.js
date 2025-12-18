@@ -1,6 +1,6 @@
 import express from 'express'
 import { requireAuth } from '../middlewares/requireAuth.js'
-import { createTask } from '../controllers/taskController.js'
+import { createTask, deleteTask } from '../controllers/taskController.js'
 
 const router = express.Router()
 
@@ -10,5 +10,7 @@ router.post('/tasks', requireAuth, createTask)
 router.get('/tasks', requireAuth, getTasks)
 // 3. PATCH For the first time we bring query-parameters
 router.patch('/tasks/:id', requireAuth, updateTask)
+// 4. Delete
+router.delete('/tasks/:id', deleteTask)
 
 export default router

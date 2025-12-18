@@ -92,3 +92,11 @@ export const updateTask = async (req, res) => {
     res.status(500).send({ message: 'Internal server error' })
   }
 }
+
+export const deleteTask = async (req, res) => {
+  try {
+    // 1. Extract intputs
+    const { id } = req.params
+    const { user } = req.session.userId
+  } catch (error) {}
+}
