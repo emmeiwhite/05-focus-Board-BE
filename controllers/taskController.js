@@ -108,6 +108,10 @@ export const deleteTask = async (req, res) => {
     if (!task) {
       return res.status(404).send({ message: 'Task not found' })
     }
+    // 3. Respond
+    res.status(200).send({
+      message: 'Task deleted successfully'
+    })
   } catch (error) {
     res.status(500).send({ message: 'Internal server error' })
   }
