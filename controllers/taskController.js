@@ -97,6 +97,18 @@ export const deleteTask = async (req, res) => {
   try {
     // 1. Extract intputs
     const { id } = req.params
-    const { user } = req.session.userId
-  } catch (error) {}
+    const userId = req.session.userId
+
+    // 2. Find and delete task owned by this user
+    const task = await Task.findOneAndDelete({
+      _id: id,
+      user: userId
+    })
+
+    if (!task) {
+      return res.status(404).send({ message: 'Task not found' })
+    }
+  } catch (error) {
+    res.status(500).send({ message: 'Internal server error' })
+  }
 }
