@@ -3,7 +3,7 @@ import mongoose from 'mongoose'
 
 const TaskSchema = new mongoose.Schema(
   {
-    userId: {
+    user: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User', // Each Task belongs to a User [User(1)-->(*)Task]
       required: true,
